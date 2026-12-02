@@ -1,0 +1,7 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Tier B: deployed, little or no CI. Monthly grouped PRs, merged by hand.",
+  "extends": ["group:allNonMajor", "local>ame180/renovate-config:base"],
+  "schedule": ["* 0-8 1 * *"],
+  "automerge": false
+}

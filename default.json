@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Used when a repository extends this preset without naming a tier: security fixes only.",
+  "extends": ["local>ame180/renovate-config:tier-c"]
+}

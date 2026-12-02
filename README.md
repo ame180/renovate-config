@@ -16,8 +16,10 @@ All tiers share `base.json`, which builds on Renovate's `config:recommended`:
 
 - Dependency Dashboard issue in each repository.
 - Routine updates wait 3 days after release before Renovate proposes them.
-- Major updates, and minor updates of packages still on 0.x (where a minor may break), need approval: Renovate lists them on the Dependency Dashboard and opens a PR only once its checkbox is ticked. They stay out of the non-major group PR and never automerge.
-- Security fixes, from GitHub's vulnerability alerts (Dependabot alerts must be enabled), are raised immediately: no schedule, no release-age wait, no dashboard approval, even for majors. In `tier-a`, minor and patch security fixes automerge like any other non-major update.
+- Major updates need approval: Renovate lists them on the Dependency Dashboard and opens a PR only once its checkbox is ticked. They never automerge.
+- Security fixes, from GitHub's vulnerability alerts (Dependabot alerts must be enabled), are raised immediately: no schedule, no release-age wait, no dashboard approval, even for majors. In `tier-a`, minor and patch security fixes automerge like any other non-major update. `tier-c` turns off the OSV source that `security:only-security-updates` would add, so GitHub's alerts stay the only source.
+
+`tier-a` and `tier-b` treat minor updates of packages still on 0.x (where a minor may break) like majors: dashboard approval first, then a PR of their own outside the non-major group, never automerged. Patch updates of 0.x packages are routine.
 
 Anything not listed here is Renovate's default.
 

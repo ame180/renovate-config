@@ -12,14 +12,6 @@
       "description": "Open major updates only after approval on the Dependency Dashboard.",
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
-    },
-    {
-      "description": "Treat minor updates of 0.x packages like majors: approval on the Dependency Dashboard, a PR of their own, never automerged.",
-      "matchUpdateTypes": ["minor"],
-      "matchCurrentVersion": "/^v?0\\./",
-      "dependencyDashboardApproval": true,
-      "groupName": null,
-      "automerge": false
     }
   ]
 }

@@ -1,6 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Tier B: deployed, little or no CI. Monthly grouped PRs, merged by hand.",
-  "extends": ["group:allNonMajor", "local>ame180/renovate-config:base"],
-  "schedule": ["* 0-8 1 * *"]
+  "extends": ["local>ame180/renovate-config:base", "group:allNonMajor"],
+  "schedule": ["* 0-8 1 * *"],
+  "packageRules": [
+    {
+      "description": "Treat minor updates of 0.x packages like majors: approval on the Dependency Dashboard, a PR of their own.",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^v?0\\./",
+      "dependencyDashboardApproval": true,
+      "groupName": null
+    }
+  ]
 }

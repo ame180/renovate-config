@@ -8,18 +8,32 @@ Shared [Renovate](https://docs.renovatebot.com/) presets for my repositories, us
 | --- | --- | --- |
 | `tier-a` | Deployed, with CI | Weekly batch early on Monday (UTC). Minor and patch updates are grouped into one PR and merge themselves once CI passes. Weekly lock file maintenance, also automerged. |
 | `tier-b` | Deployed, little or no CI | Monthly batch on the 1st (UTC). Minor and patch updates grouped into one PR. Nothing automerges. |
-| `tier-c` | Alive but rarely touched | Security fixes only. No routine version updates. |
+| `tier-c` | Alive but rarely touched | Nothing: Renovate is disabled. |
 
-`default.json` points at `tier-c`, so a repository that extends this preset without naming a tier gets only security fixes.
+`default.json` points at `tier-c`, so a repository that extends this preset without naming a tier stays off.
 
-All tiers share `base.json`, which builds on Renovate's `config:recommended`:
+## Security fixes come from Dependabot
+
+Renovate's own vulnerability PRs are turned off. Security fixes come from Dependabot security updates, enabled per repository in its settings, because Dependabot also fixes vulnerable transitive dependencies with a targeted lock file update, which Renovate does not. Renovate handles routine version updates only.
+
+## Shared settings
+
+`tier-a` and `tier-b` extend `base.json` first and `approval.json` last.
+
+`base.json` builds on Renovate's `config:recommended`:
 
 - Dependency Dashboard issue in each repository.
 - Routine updates wait 3 days after release before Renovate proposes them.
-- Major updates need approval: Renovate lists them on the Dependency Dashboard and opens a PR only once its checkbox is ticked. They never automerge.
-- Security fixes, from GitHub's vulnerability alerts (Dependabot alerts must be enabled), are raised immediately: no schedule, no release-age wait, no dashboard approval, even for majors. In `tier-a`, minor and patch security fixes automerge like any other non-major update. `tier-c` turns off the OSV source that `security:only-security-updates` would add, so GitHub's alerts stay the only source.
+- GitHub Actions are pinned to a full commit SHA, with the version in a comment, and kept up to date that way.
 
-`tier-a` and `tier-b` treat minor updates of packages still on 0.x (where a minor may break) like majors: dashboard approval first, then a PR of their own outside the non-major group, never automerged. Patch updates of 0.x packages are routine.
+`approval.json` lists updates that Renovate only shows on the Dependency Dashboard. A PR opens once its checkbox is ticked, outside the non-major group, and never automerges:
+
+- Major updates.
+- Minor updates of packages still on 0.x, where a minor may break.
+- Minor updates of Docker images: for runtimes and databases (php 8.4 to 8.5, mariadb 11.4 to 11.8) these are upgrades to plan. Images on a floating tag such as `php:8.5-fpm` only get patches when they are rebuilt; Renovate does not track those.
+- Minor and major updates of language runtimes (php, python, go). All files that pin the same runtime move together in one PR. Renovate does not read the `php-version` input of `shivammathur/setup-php`, so CI needs a manual bump alongside.
+
+It comes last so its rules win over grouping and automerge.
 
 Anything not listed here is Renovate's default.
 
@@ -27,7 +41,6 @@ Anything not listed here is Renovate's default.
 
 - Branches start with `renovate/`.
 - The PR body's table shows the update type of each dependency; group PRs are titled after the group (`all non-major dependencies`), majors usually as `Update <dependency> to v<major>`.
-- Security fixes have `[SECURITY]` in the title.
 - No labels are set.
 
 ## Opting in

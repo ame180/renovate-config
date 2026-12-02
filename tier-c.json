@@ -1,6 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Tier C: alive but rarely touched. Security fixes only, no routine updates.",
-  "extends": ["local>ame180/renovate-config:base", "security:only-security-updates"],
-  "osvVulnerabilityAlerts": false
+  "description": "Tier C: alive but rarely touched. Renovate stays off; Dependabot security updates cover vulnerabilities.",
+  "enabled": false
 }

@@ -1,20 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Tier A: deployed, with CI. Weekly batch; non-major updates merge themselves once CI passes.",
-  "extends": ["local>ame180/renovate-config:base", "group:allNonMajor", ":automergeMinor", ":automergeDigest"],
+  "extends": [
+    "local>ame180/renovate-config:base",
+    "group:allNonMajor",
+    ":automergeMinor",
+    ":automergeDigest",
+    "local>ame180/renovate-config:approval"
+  ],
   "schedule": ["* 0-8 * * 1"],
   "automergeStrategy": "merge-commit",
   "lockFileMaintenance": {
     "enabled": true
-  },
-  "packageRules": [
-    {
-      "description": "Treat minor updates of 0.x packages like majors: approval on the Dependency Dashboard, a PR of their own, no automerge.",
-      "matchUpdateTypes": ["minor"],
-      "matchCurrentVersion": "/^v?0\\./",
-      "dependencyDashboardApproval": true,
-      "groupName": null,
-      "automerge": false
-    }
-  ]
+  }
 }

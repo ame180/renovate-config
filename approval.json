@@ -45,6 +45,7 @@
       ],
       "dependencyDashboardApproval": true,
       "groupName": "{{depName}} runtime",
+      "groupSlug": "{{depName}}-runtime",
       "automerge": false
     }
   ]

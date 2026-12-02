@@ -22,11 +22,11 @@ Renovate's own vulnerability PRs are turned off. Security fixes come from Depend
 
 `base.json` builds on Renovate's `config:recommended`:
 
-- Dependency Dashboard issue in each repository.
+- No Dependency Dashboard issue. The same lists are in the Mend developer portal (developer.mend.io), per repository.
 - Routine updates wait 3 days after release before Renovate proposes them.
 - GitHub Actions are pinned to a full commit SHA, with the version in a comment, and kept up to date that way.
 
-`approval.json` lists updates that Renovate only shows on the Dependency Dashboard. A PR opens once its checkbox is ticked, outside the non-major group, and never automerges:
+`approval.json` lists updates that Renovate holds back: they appear under Pending Approval in the Mend developer portal, and a PR opens only once one is selected there with Create/Rebase. That PR sits outside the non-major group and never automerges:
 
 - Major updates.
 - Minor updates of packages still on 0.x, where a minor may break.

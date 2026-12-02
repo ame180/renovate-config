@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Updates that wait for approval on the Dependency Dashboard and then get a PR of their own. Extend it after any grouping or automerge presets so these rules win.",
+  "description": "Updates held back until approved in the Mend developer portal, then given a PR of their own. Extend it after any grouping or automerge presets so these rules win.",
   "packageRules": [
     {
       "description": "Major updates.",

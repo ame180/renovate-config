@@ -1,33 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared settings that every tier extends.",
-  "extends": ["config:recommended"],
-  "timezone": "Europe/Warsaw",
-  "labels": ["dependencies"],
-  "prConcurrentLimit": 5,
-  "prHourlyLimit": 4,
-  "internalChecksFilter": "strict",
-  "osvVulnerabilityAlerts": true,
+  "description": "Shared settings that every active tier extends.",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "vulnerabilityAlerts": {
-    "enabled": true,
-    "addLabels": ["security"]
+    "enabled": false
   },
   "packageRules": [
     {
-      "description": "Hold routine version updates for 3 days after release, as supply-chain protection. Security fixes are exempt.",
+      "description": "Hold routine version updates for 3 days after release, as supply-chain protection.",
       "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "3 days"
-    },
-    {
-      "description": "Mark major updates so they are easy to filter.",
-      "matchUpdateTypes": ["major"],
-      "addLabels": ["major"]
-    },
-    {
-      "description": "Group GitHub Actions updates and raise them after everything else.",
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions",
-      "prPriority": -1
     }
   ]
 }

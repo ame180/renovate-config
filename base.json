@@ -2,16 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Shared settings that every tier extends.",
   "extends": ["config:recommended"],
-  "timezone": "Europe/Warsaw",
-  "labels": ["dependencies"],
-  "prConcurrentLimit": 5,
-  "prHourlyLimit": 4,
-  "internalChecksFilter": "strict",
-  "osvVulnerabilityAlerts": true,
-  "vulnerabilityAlerts": {
-    "enabled": true,
-    "addLabels": ["security"]
-  },
   "packageRules": [
     {
       "description": "Hold routine version updates for 3 days after release, as supply-chain protection. Security fixes are exempt.",
@@ -19,15 +9,17 @@
       "minimumReleaseAge": "3 days"
     },
     {
-      "description": "Mark major updates so they are easy to filter.",
+      "description": "Open major updates only after approval on the Dependency Dashboard.",
       "matchUpdateTypes": ["major"],
-      "addLabels": ["major"]
+      "dependencyDashboardApproval": true
     },
     {
-      "description": "Group GitHub Actions updates and raise them after everything else.",
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions",
-      "prPriority": -1
+      "description": "Treat minor updates of 0.x packages like majors: approval on the Dependency Dashboard, a PR of their own, never automerged.",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^v?0\\./",
+      "dependencyDashboardApproval": true,
+      "groupName": null,
+      "automerge": false
     }
   ]
 }

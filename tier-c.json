@@ -2,5 +2,5 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Tier C: alive but rarely touched. Security fixes only, no routine updates.",
   "extends": ["local>ame180/renovate-config:base", "security:only-security-updates"],
-  "automerge": false
+  "osvVulnerabilityAlerts": false
 }

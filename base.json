@@ -13,6 +13,29 @@
       "description": "Hold routine version updates for 3 days after release, as supply-chain protection.",
       "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "Skip major updates.",
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Skip minor updates of 0.x packages, where a minor may break.",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^v?0\\./",
+      "enabled": false
+    },
+    {
+      "description": "Skip minor updates of Docker images, which for runtimes and databases (php 8.4 to 8.5, mariadb 11.4 to 11.8) are upgrades to plan, not routine bumps.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["minor"],
+      "enabled": false
+    },
+    {
+      "description": "Skip minor and major updates of language runtimes, wherever Renovate finds them (Docker image, composer.json, go.mod).",
+      "matchDepNames": ["php", "python", "go", "golang"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false
     }
   ]
 }

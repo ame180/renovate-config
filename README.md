@@ -18,29 +18,25 @@ Renovate's own vulnerability PRs are turned off. Security fixes come from Depend
 
 ## Shared settings
 
-`tier-a` and `tier-b` extend `base.json` first and `approval.json` last.
+`tier-a` and `tier-b` both extend `base.json`.
 
 `base.json` builds on Renovate's `config:recommended`:
 
-- No Dependency Dashboard issue. The same lists are in the Mend developer portal (developer.mend.io), per repository.
+- No Dependency Dashboard issue. Detected dependencies and active updates are still listed in the Mend developer portal (developer.mend.io), per repository.
 - Routine updates wait 3 days after release before Renovate proposes them.
 - GitHub Actions are pinned to a full commit SHA, with the version in a comment, and kept up to date that way.
-
-`approval.json` lists updates that Renovate holds back: they appear under Pending Approval in the Mend developer portal, and a PR opens only once one is selected there with Create/Rebase. That PR sits outside the non-major group and never automerges:
-
-- Major updates.
-- Minor updates of packages still on 0.x, where a minor may break.
-- Minor updates of Docker images: for runtimes and databases (php 8.4 to 8.5, mariadb 11.4 to 11.8) these are upgrades to plan. Images on a floating tag such as `php:8.5-fpm` only get patches when they are rebuilt; Renovate does not track those.
-- Minor and major updates of language runtimes (php, python, go). All files that pin the same runtime move together in one PR. Renovate does not read the `php-version` input of `shivammathur/setup-php`, so CI needs a manual bump alongside.
-
-It comes last so its rules win over grouping and automerge.
+- Risky upgrades are disabled (`enabled: false`), so Renovate opens no PRs or branches for them; they are done manually when chosen:
+  - Major updates.
+  - Minor updates of packages still on 0.x, where a minor may break.
+  - Minor updates of Docker images: for runtimes and databases (php 8.4 to 8.5, mariadb 11.4 to 11.8) these are upgrades to plan. Images on a floating tag such as `php:8.5-fpm` only get patches when they are rebuilt; Renovate does not track those.
+  - Minor and major updates of language runtimes (php, python, go).
 
 Anything not listed here is Renovate's default.
 
 ## Recognising Renovate PRs
 
 - Branches start with `renovate/`.
-- The PR body's table shows the update type of each dependency; group PRs are titled after the group (`all non-major dependencies`), majors usually as `Update <dependency> to v<major>`.
+- The PR body's table shows the update type of each dependency; group PRs are titled after the group (`all non-major dependencies`).
 - No labels are set.
 
 ## Opting in

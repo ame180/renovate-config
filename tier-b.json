@@ -3,8 +3,7 @@
   "description": "Tier B: deployed, little or no CI. Monthly grouped PRs, merged by hand.",
   "extends": [
     "local>ame180/renovate-config:base",
-    "group:allNonMajor",
-    "local>ame180/renovate-config:approval"
+    "group:allNonMajor"
   ],
   "schedule": ["* 0-8 1 * *"]
 }

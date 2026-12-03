@@ -5,8 +5,7 @@
     "local>ame180/renovate-config:base",
     "group:allNonMajor",
     ":automergeMinor",
-    ":automergeDigest",
-    "local>ame180/renovate-config:approval"
+    ":automergeDigest"
   ],
   "schedule": ["* 0-8 * * 1"],
   "automergeStrategy": "merge-commit",

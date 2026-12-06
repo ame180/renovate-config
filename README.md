@@ -6,7 +6,7 @@ Shared [Renovate](https://docs.renovatebot.com/) presets for my repositories, us
 
 | Preset | For | What Renovate does |
 | --- | --- | --- |
-| `tier-a` | Deployed, with CI | Weekly batch early on Monday (UTC). Minor and patch updates are grouped into one PR and merge themselves once CI passes. Weekly lock file maintenance, also automerged. |
+| `tier-a` | Deployed, with CI | Weekly batch early on Monday (UTC). Minor and patch updates grouped into one PR. Weekly lock file maintenance. Nothing automerges. |
 | `tier-b` | Deployed, little or no CI | Monthly batch on the 1st (UTC). Minor and patch updates grouped into one PR. Nothing automerges. |
 | `tier-c` | Alive but rarely touched | Nothing: Renovate is disabled. |
 
@@ -22,6 +22,8 @@ Renovate's own vulnerability PRs are turned off. Security fixes come from Depend
 
 `base.json` builds on Renovate's `config:recommended`:
 
+- Commit messages and PR titles always use Conventional Commits with type `chore` and scope `deps` (`chore(deps): update all non-major dependencies`), matching what Dependabot uses in repositories with conventional commits.
+- Nothing automerges; every PR is merged by hand.
 - No Dependency Dashboard issue. Detected dependencies and active updates are still listed in the Mend developer portal (developer.mend.io), per repository.
 - Routine updates wait 3 days after release before Renovate proposes them.
 - GitHub Actions are pinned to a full commit SHA, with the version in a comment, and kept up to date that way.
@@ -51,8 +53,6 @@ Add `renovate.json` to the repository root:
 ```
 
 Replace `tier-a` with the tier you want. The Mend Renovate app must be installed on the repository.
-
-Automerge in `tier-a` relies on CI: the default branch should require the CI status checks, and "Allow auto-merge" should be enabled in the repository settings so GitHub merges the PR as soon as checks pass. Without "Allow auto-merge", Renovate merges the PR itself on its next run after checks pass.
 
 ## Moving a repository to another tier
 

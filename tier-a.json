@@ -1,14 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Tier A: deployed, with CI. Weekly batch; non-major updates merge themselves once CI passes.",
+  "description": "Tier A: deployed, with CI. Weekly grouped PRs, merged by hand.",
   "extends": [
     "local>ame180/renovate-config:base",
-    "group:allNonMajor",
-    ":automergeMinor",
-    ":automergeDigest"
+    "group:allNonMajor"
   ],
   "schedule": ["* 0-8 * * 1"],
-  "automergeStrategy": "merge-commit",
   "lockFileMaintenance": {
     "enabled": true
   }

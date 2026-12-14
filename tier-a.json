@@ -5,8 +5,9 @@
     "local>ame180/renovate-config:base",
     "group:allNonMajor"
   ],
-  "schedule": ["* 0-8 * * 1"],
+  "schedule": ["* * * * 6,0"],
   "lockFileMaintenance": {
-    "enabled": true
+    "enabled": true,
+    "schedule": ["* * * * 6,0"]
   }
 }

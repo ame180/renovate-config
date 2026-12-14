@@ -6,8 +6,8 @@ Shared [Renovate](https://docs.renovatebot.com/) presets for my repositories, us
 
 | Preset | For | What Renovate does |
 | --- | --- | --- |
-| `tier-a` | Deployed, with CI | Weekly batch early on Monday (UTC). Minor and patch updates grouped into one PR. Weekly lock file maintenance. Nothing automerges. |
-| `tier-b` | Deployed, little or no CI | Monthly batch on the 1st (UTC). Minor and patch updates grouped into one PR. Nothing automerges. |
+| `tier-a` | Deployed, with CI | Weekly batch over the weekend (Saturday and Sunday, UTC), ready for merging on Monday. Minor and patch updates grouped into one PR. Weekly lock file maintenance in the same weekend window. Nothing automerges. |
+| `tier-b` | Deployed, little or no CI | Monthly batch on the 1st (all day, UTC). Minor and patch updates grouped into one PR. Nothing automerges. |
 | `tier-c` | Alive but rarely touched | Nothing: Renovate is disabled. |
 
 `default.json` points at `tier-c`, so a repository that extends this preset without naming a tier stays off.
